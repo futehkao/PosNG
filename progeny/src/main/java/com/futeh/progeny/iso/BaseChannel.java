@@ -644,13 +644,15 @@ public abstract class BaseChannel extends Observable
                 } catch (IOException ex) { evt.addMessage (ex); }
                 serverOut = null;
             }
-            if (socket != null) {
+            Socket s = socket;          // ← capture once
+            socket = null;              // ← null immediately
+            if (s != null) {
                 try {
-                    socket.setSoLinger (true, 0);
+                    s.setSoLinger (true, 0);
                 } catch (SocketException e) {
                     // safe to ignore - can be closed already
                 }
-                socket.close ();
+                s.close ();
             }
             Logger.log (evt);
         } catch (IOException e) {
